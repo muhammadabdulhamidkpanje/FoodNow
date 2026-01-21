@@ -1,0 +1,49 @@
+{
+  // -----------------------
+  // Files / Watcher Settings
+  // -----------------------
+  "files.watcherExclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/routeTree.gen.ts": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/routeTree.gen.ts": true
+  },
+  "files.readonlyInclude": {
+    "**/routeTree.gen.ts": true
+  },
+
+  // -----------------------
+  // ESLint Settings
+  // -----------------------
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "eslint.packageManager": "npm",
+  "eslint.alwaysShowStatus": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always"
+  },
+
+  // -----------------------
+  // Prettier Settings
+  // -----------------------
+  "editor.formatOnSave": true,
+  "prettier.requireConfig": true,
+
+  // -----------------------
+  // React Settings
+  // -----------------------
+  "javascript.validate.enable": false,
+  "typescript.validate.enable": true,
+  "react.experimental.syntaxJSX": true,
+  "react.reactEditorDetection": true
+}
