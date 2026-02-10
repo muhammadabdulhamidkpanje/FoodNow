@@ -10,11 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OrdersIndexRouteImport } from './routes/orders/index'
+import { Route as ContactUsIndexRouteImport } from './routes/contact-us/index'
+import { Route as CartIndexRouteImport } from './routes/cart/index'
+import { Route as AboutUsIndexRouteImport } from './routes/about-us/index'
+import { Route as RestaurantRestaurantRouteImport } from './routes/restaurant/$restaurant'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersIndexRoute = OrdersIndexRouteImport.update({
+  id: '/orders/',
+  path: '/orders/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsIndexRoute = ContactUsIndexRouteImport.update({
+  id: '/contact-us/',
+  path: '/contact-us/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartIndexRoute = CartIndexRouteImport.update({
+  id: '/cart/',
+  path: '/cart/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutUsIndexRoute = AboutUsIndexRouteImport.update({
+  id: '/about-us/',
+  path: '/about-us/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantRestaurantRoute = RestaurantRestaurantRouteImport.update({
+  id: '/restaurant/$restaurant',
+  path: '/restaurant/$restaurant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
@@ -26,27 +56,69 @@ const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/restaurant/$restaurant': typeof RestaurantRestaurantRoute
+  '/about-us': typeof AboutUsIndexRoute
+  '/cart': typeof CartIndexRoute
+  '/contact-us': typeof ContactUsIndexRoute
+  '/orders': typeof OrdersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/restaurant/$restaurant': typeof RestaurantRestaurantRoute
+  '/about-us': typeof AboutUsIndexRoute
+  '/cart': typeof CartIndexRoute
+  '/contact-us': typeof ContactUsIndexRoute
+  '/orders': typeof OrdersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/restaurant/$restaurant': typeof RestaurantRestaurantRoute
+  '/about-us/': typeof AboutUsIndexRoute
+  '/cart/': typeof CartIndexRoute
+  '/contact-us/': typeof ContactUsIndexRoute
+  '/orders/': typeof OrdersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/demo/tanstack-query'
+  fullPaths:
+    | '/'
+    | '/demo/tanstack-query'
+    | '/restaurant/$restaurant'
+    | '/about-us'
+    | '/cart'
+    | '/contact-us'
+    | '/orders'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/demo/tanstack-query'
-  id: '__root__' | '/' | '/demo/tanstack-query'
+  to:
+    | '/'
+    | '/demo/tanstack-query'
+    | '/restaurant/$restaurant'
+    | '/about-us'
+    | '/cart'
+    | '/contact-us'
+    | '/orders'
+  id:
+    | '__root__'
+    | '/'
+    | '/demo/tanstack-query'
+    | '/restaurant/$restaurant'
+    | '/about-us/'
+    | '/cart/'
+    | '/contact-us/'
+    | '/orders/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  RestaurantRestaurantRoute: typeof RestaurantRestaurantRoute
+  AboutUsIndexRoute: typeof AboutUsIndexRoute
+  CartIndexRoute: typeof CartIndexRoute
+  ContactUsIndexRoute: typeof ContactUsIndexRoute
+  OrdersIndexRoute: typeof OrdersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -56,6 +128,41 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders/': {
+      id: '/orders/'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us/': {
+      id: '/contact-us/'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart/': {
+      id: '/cart/'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about-us/': {
+      id: '/about-us/'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurant/$restaurant': {
+      id: '/restaurant/$restaurant'
+      path: '/restaurant/$restaurant'
+      fullPath: '/restaurant/$restaurant'
+      preLoaderRoute: typeof RestaurantRestaurantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/tanstack-query': {
@@ -71,6 +178,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  RestaurantRestaurantRoute: RestaurantRestaurantRoute,
+  AboutUsIndexRoute: AboutUsIndexRoute,
+  CartIndexRoute: CartIndexRoute,
+  ContactUsIndexRoute: ContactUsIndexRoute,
+  OrdersIndexRoute: OrdersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
